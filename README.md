@@ -41,6 +41,74 @@ The concept of sorting is explained by the following codes,
 + Selection sort
 + Bubble sort
 + QuickSort
+  
+# Algorithms:
+Algorithm: Sorting and Searching in an Array
+1. *Start*
+2. Define a class `bubleSort` with:
+*Function `sort(std::vector<int>& arr)`*
+     1. Find the size `n` of the array.
+     2. Repeat for `i = 0` to `n-2`:
+         For each `j = 0` to `n-i-2`:
+           If `arr[j] > arr[j+1]`, swap them.
+3. Define a class `SearchArr` with:
+   *Function `binarysearch(const std::vector<int>& arr, int target)`*
+     1. Initialize `low = 0`, `high = n-1`.
+     2. While `low <= high`:
+        * Compute `mid = low + (high - low)/2`.
+        * If `arr[mid] == target`, return `mid`.
+        * If `arr[mid] < target`, set `low = mid + 1`.
+        * Else set `high = mid - 1`.
+     3. If element is not found, return `-1`.
+4. In `main()`:
+   1. Create objects `sorter` (for sorting) and `s` (for searching).
+   2. Initialize an array `arr = {-1, 0, 3, 5, 9, 12}`.
+   3. Call `sorter.sort(arr)` to sort the array.
+   4. Print the sorted array.
+   5. Define `target = 9`.
+   6. Call `s.binarysearch(arr, target)`.
+   7. If result ≠ -1 → print index of element.
+      Else → print *"Element not found"*.
+5. End
+   
+Algorithm: Quick Sort
 
+1. Start
+2. Partition function (`partition(arr, low, high)`):
+     Choose the last element as pivot (`arr[high]`).
+     Initialize index `i = low - 1`.
+     For each `j = low` to `high - 1`:
+
+       If `arr[j] < pivot`:
+
+         Increment `i`.
+         Swap `arr[i]` and `arr[j]`.
+     After loop, swap `arr[i+1]` and `arr[high]`.
+     Return `i+1` (partition index).
+3. Quick Sort function (`quickSort(arr, low, high)`):
+     If `low < high`:
+     1. Call `partition(arr, low, high)` to get pivot index `pi`.
+     2. Recursively call `quickSort(arr, low, pi - 1)`.
+     3. Recursively call `quickSort(arr, pi + 1, high)`.
+4. Main function:
+
+     Initialize an array `arr = {10,7,8,9,1,5}`.
+     Call `quickSort(arr, 0, n-1)`.
+     Print the sorted array.
+5. End
+
+Algorithm: Selection Sort
+
+1. Start
+2. Take an unsorted array of size `n`.
+3. Repeat the following for `i = 0` to `n-2`:
+    Assume the element at index `i` is the minimum (`min_idx = i`).
+     Compare this element with all elements to its right (`j = i+1` to `n-1`).
+     If any element `arr[j]` is smaller than `arr[min_idx]`, update `min_idx = j`.
+     After the inner loop ends, swap `arr[i]` and `arr[min_idx]`.
+4. Continue until the whole array is sorted.
+5. Print the sorted array.
+6. End
+   
 # Conclusion:
 The above codes demonstrates the various techniques to sort a given arrray in C++
